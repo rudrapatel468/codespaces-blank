@@ -1,0 +1,168 @@
+i<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetterBite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">BetterBite</div>
+      <nav class="top-nav">
+        <button data-page="home" class="nav-button">Home</button>
+        <button data-page="shop" class="nav-button">Shop</button>
+        <button data-page="cart" class="nav-button">Shopping List</button>
+        <button data-page="compare" class="nav-button">Compare</button>
+        <button data-page="settings" class="nav-button">Settings</button>
+      </nav>
+      <div class="account-actions">
+        <span id="greeting">Welcome!</span>
+        <button id="loginButton">Log In</button>
+        <button id="signupButton">Sign Up</button>
+        <button id="logoutButton" class="hidden">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="homePage" class="page-section">
+        <div class="hero-card">
+          <h1>Shop healthy foods with easy filters</h1>
+          <p>Browse nutritious food items, compare favorites, and manage your preferences.</p>
+          <div class="home-actions">
+            <button id="ctaLogin">Log In</button>
+            <button id="ctaSignup">Sign Up</button>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h2>Only healthy foods</h2>
+            <p>All products are selected for nutrition and wellness.</p>
+          </div>
+          <div class="feature-card">
+            <h2>Filter easily</h2>
+            <p>Filter by category, calories, diet type, and price.</p>
+          </div>
+          <div class="feature-card">
+            <h2>Shopping list & checkout</h2>
+            <p>Add items to your list and pay with secure card details.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="loginPage" class="page-section hidden">
+        <div class="form-panel">
+          <h1>Log In</h1>
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="email@example.com" />
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+          <button id="loginSubmit">Log In</button>
+          <p class="small-text">New here? <button id="goSignup" class="link-button">Sign up</button></p>
+        </div>
+      </section>
+
+      <section id="signupPage" class="page-section hidden">
+        <div class="form-panel">
+          <h1>Sign Up</h1>
+          <label>Name</label>
+          <input type="text" id="signupName" placeholder="Your name" />
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="email@example.com" />
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="••••••••" />
+          <button id="signupSubmit">Create Account</button>
+          <p class="small-text">Already have an account? <button id="goLogin" class="link-button">Log in</button></p>
+        </div>
+      </section>
+
+      <section id="shopPage" class="page-section hidden">
+        <div class="shop-layout">
+          <aside class="filters-panel">
+            <h2>Filters</h2>
+            <label>Search</label>
+            <input type="search" id="searchInput" placeholder="Search healthy foods" />
+            <label>Category</label>
+            <select id="categorySelect">
+              <option value="all">All</option>
+              <option value="Beverage">Beverage</option>
+              <option value="Snack">Snack</option>
+              <option value="Fruit">Fruit</option>
+              <option value="Protein">Protein</option>
+              <option value="Grain">Grain</option>
+            </select>
+            <label>Max Calories</label>
+            <input type="range" id="calorieRange" min="50" max="300" value="300" />
+            <div class="range-value"><span id="calorieValue">300</span> kcal</div>
+            <label><input type="checkbox" id="veganCheckbox" /> Vegan only</label>
+            <label><input type="checkbox" id="organicCheckbox" /> Organic only</label>
+            <label>Max Price</label>
+            <input type="range" id="priceRange" min="1" max="15" value="15" />
+            <div class="range-value">$<span id="priceValue">15</span></div>
+            <button id="resetFilters">Reset filters</button>
+          </aside>
+
+          <section class="products-panel">
+            <div class="panel-header">
+              <h2>Shop Healthy Foods</h2>
+              <p>Select items to add to compare.</p>
+            </div>
+            <div id="productsGrid" class="products-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="comparePage" class="page-section hidden">
+        <div class="compare-panel">
+          <h1>Compare Products</h1>
+          <p>Pick up to 3 items in the shop to compare features.</p>
+          <div id="compareList" class="compare-list"></div>
+          <div id="compareTable" class="compare-table"></div>
+        </div>
+      </section>
+
+      <section id="cartPage" class="page-section hidden">
+        <div class="cart-panel">
+          <h1>Shopping List</h1>
+          <p>Review selected items, checkout, and pay with card details.</p>
+          <div id="cartList" class="compare-list"></div>
+          <div class="cart-summary">
+            <p><strong>Total:</strong> $<span id="cartTotal">0.00</span></p>
+          </div>
+          <div class="form-panel">
+            <h2>Payment Details</h2>
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="Jane Doe" />
+            <label>Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+            <label>Expiry Date</label>
+            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+            <label>CVC</label>
+            <input type="text" id="cardCvc" placeholder="123" maxlength="4" />
+            <button id="paymentButton">Pay Now</button>
+            <p id="paymentMessage" class="small-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="settingsPage" class="page-section hidden">
+        <div class="settings-panel">
+          <h1>Settings</h1>
+          <label><input type="checkbox" id="darkModeToggle" /> Dark mode</label>
+          <label><input type="checkbox" id="notificationsToggle" /> Receive notifications</label>
+          <label>Preferred diet</label>
+          <select id="dietSelect">
+            <option value="any">Any healthy</option>
+            <option value="vegan">Vegan</option>
+            <option value="vegetarian">Vegetarian</option>
+          </select>
+          <button id="saveSettings">Save settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
